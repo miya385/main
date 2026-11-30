@@ -1,1 +1,399 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>★平成レトロ〇〇メーカー★ - 個人サイト風ジェネレーター</title>
+<style>
+  body {
+    background-color: #f0f7ff;
+    background-image: radial-gradient(#cbe2ff 1px, transparent 1px);
+    background-size: 16px 16px;
+    color: #333355;
+    font-family: "MS PGothic", "Hiragino Kaku Gothic ProN", sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+    padding: 12px;
+    text-align: center;
+  }
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 2px dotted #7aa7e0;
+    padding: 14px;
+    box-shadow: 3px 3px 0px #cce0ff;
+  }
+  .marquee-box {
+    background: #e6f2ff;
+    border: 1px solid #99c2ff;
+    padding: 3px 6px;
+    margin-bottom: 10px;
+    font-size: 11px;
+    color: #2b5b9e;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-text {
+    display: inline-block;
+    padding-left: 100%;
+    animation: marquee 14s linear infinite;
+  }
+  @keyframes marquee {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+  h1 {
+    font-size: 16px;
+    color: #224488;
+    border-bottom: 2px double #7aa7e0;
+    padding-bottom: 6px;
+    margin: 8px 0;
+  }
+  .counter-box {
+    font-size: 11px;
+    margin: 8px 0;
+    color: #556688;
+  }
+  .counter-num {
+    background: #223355;
+    color: #66ffcc;
+    font-family: monospace;
+    padding: 2px 6px;
+    letter-spacing: 2px;
+    border: 1px inset #88aadd;
+  }
+  .box {
+    border: 1px dashed #88b3e8;
+    background: #fafdff;
+    padding: 12px;
+    margin: 12px 0;
+    text-align: left;
+  }
+  .box-title {
+    font-weight: bold;
+    color: #2b5b9e;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+  input[type="text"], textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #88b3e8;
+    background: #ffffff;
+    padding: 6px;
+    font-size: 13px;
+    font-family: inherit;
+    color: #333;
+    margin-bottom: 8px;
+  }
+  button {
+    background: linear-gradient(#ffffff, #dcebff);
+    border: 1px solid #6699dd;
+    color: #1f4788;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 3px;
+    margin: 4px 2px;
+  }
+  button:active {
+    background: #cce0ff;
+  }
+  .btn-main {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    background: linear-gradient(#e6f3ff, #b8daff);
+  }
+  .result-area {
+    display: none;
+    margin-top: 12px;
+    text-align: center;
+  }
+  canvas {
+    max-width: 100%;
+    border: 1px solid #7aa7e0;
+    margin: 8px 0;
+  }
+  .footer {
+    margin-top: 16px;
+    padding-top: 8px;
+    border-top: 1px dotted #99c2ff;
+    font-size: 11px;
+    color: #667799;
+  }
+  .clap-msg {
+    color: #d94e8f;
+    font-weight: bold;
+    font-size: 11px;
+    margin-top: 4px;
+    min-height: 16px;
+  }
+  .tab-links {
+    margin: 10px 0;
+    font-size: 12px;
+  }
+  .tab-links a {
+    color: #2b5b9e;
+    text-decoration: underline;
+    cursor: pointer;
+    margin: 0 6px;
+  }
+</style>
+</head>
+<body>
 
+<div class="container">
+  <div class="marquee-box">
+    <span class="marquee-text">★Welcome to my homepage!! キリ番踏んだ方は掲示板まで報告お願いします★ 荒らし・無断転載禁止★</span>
+  </div>
+
+  <div class="counter-box">
+    あなたは <span class="counter-num" id="counter">000128</span> 人目の迷い人です
+  </div>
+
+  <h1 id="makerTitle">★ 今日の定時退社していい理由メーカー ★</h1>
+  <p id="makerDesc" style="font-size:12px; color:#556688;">名前を入れてボタンを押すと、今日の運命がわかります。</p>
+
+  <div class="tab-links">
+    [ <a onclick="showMode('play')">遊ぶ（Entrance）</a> ]
+    [ <a onclick="showMode('create')">自分でメーカーを作る（Create）</a> ]
+  </div>
+
+  <!-- 遊ぶモード -->
+  <div id="playSection" class="box">
+    <div class="box-title">▼ あなたの名前（HN可）を入力してください</div>
+    <input type="text" id="userName" placeholder="例：社畜ちゃん">
+    <button class="btn-main" onclick="runMaker()">★ 診断する（Enter） ★</button>
+
+    <div id="resultArea" class="result-area">
+      <div style="font-size:11px; color:#2b5b9e; margin-top:8px;">▼ 結果画像が生成されました（長押しで保存できます）</div>
+      <canvas id="resultCanvas" width="600" height="360"></canvas>
+      <div>
+        <button onclick="downloadImg()">画像を保存する</button>
+        <button onclick="shareX()">X（旧Twitter）に投稿</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 作るモード -->
+  <div id="createSection" class="box" style="display:none;">
+    <div class="box-title">▼ オリジナル〇〇メーカー作成室</div>
+    <div style="font-size:11px; margin-bottom:6px;">※サーバー保存なし！入力内容がそのままURLになります。</div>
+    
+    <label>メーカーのタイトル：</label>
+    <input type="text" id="newTitle" placeholder="例：推しの脳内メーカー / 社畜の限界度診断">
+    
+    <label>説明文：</label>
+    <input type="text" id="newDesc" placeholder="例：名前を入れると今日の状態がわかります">
+    
+    <label>結果パターン（1行に1つずつ入力）：</label>
+    <textarea id="newItems" rows="6" placeholder="地球の自転が速すぎるため定時退社&#10;今日はもう十分頑張ったので即帰宅&#10;白湯を飲んで布団に入るべき状態"></textarea>
+    
+    <button class="btn-main" onclick="generateUrl()">★ メーカーのURLを発行する ★</button>
+    
+    <div id="shareUrlBox" style="display:none; margin-top:10px; background:#eef6ff; padding:8px; border:1px solid #99c2ff;">
+      <div style="font-size:11px; font-weight:bold;">▼ 完成URL（コピーしてXでみんなに遊んでもらおう！）</div>
+      <input type="text" id="generatedUrl" readonly onclick="this.select()">
+      <button onclick="copyUrl()">URLをコピー</button>
+    </div>
+  </div>
+
+  <!-- Web拍手＆フッター -->
+  <div class="footer">
+    <button onclick="clap()">👏 Web拍手を送る</button>
+    <div class="clap-msg" id="clapMsg"></div>
+    <div style="margin-top:8px;">
+      管理人：miya / Link Free<br>
+      ※このサイトはスマホ・PC対応の平成レトロ風ジェネレーターです。
+    </div>
+  </div>
+</div>
+
+<script>
+  // デフォルトのデータ
+  let currentMaker = {
+    t: "★ 今日の定時退社していい理由メーカー ★",
+    d: "名前を入れてボタンを押すと、今日の定時退社理由がわかります。",
+    items: [
+      "地球の自転がいつもより0.02秒速いため",
+      "すでに午前中で今週分の労働エネルギーを使い果たしたため",
+      "帰り道に美味しいものを食べる重大な任務があるため",
+      "PCの画面を見すぎて目がショボショボになる法令違反スレスレのため",
+      "定時で帰らないと白湯を飲む時間が15分削られるため",
+      "今日の運勢が『即帰宅・大吉』と出ているため",
+      "椅子に座りすぎてお尻の筋肉が救援信号を出しているため"
+    ]
+  };
+
+  let lastResultText = "";
+
+  // URLパラメータからカスタムメーカー読み込み
+  window.onload = function() {
+    // キリ番風カウンター（アクセスごとに増える）
+    let count = localStorage.getItem("heisei_counter") || 128;
+    count = parseInt(count) + 1;
+    localStorage.setItem("heisei_counter", count);
+    document.getElementById("counter").innerText = String(count).padStart(6, '0');
+
+    const params = new URLSearchParams(window.location.search);
+    const dataParam = params.get("d");
+    if (dataParam) {
+      try {
+        const jsonStr = decodeURIComponent(escape(atob(dataParam)));
+        const parsed = JSON.parse(jsonStr);
+        if (parsed.t && parsed.items && parsed.items.length > 0) {
+          currentMaker = parsed;
+        }
+      } catch (e) {
+        console.error("データ読み込みエラー", e);
+      }
+    }
+    document.getElementById("makerTitle").innerText = currentMaker.t;
+    document.getElementById("makerDesc").innerText = currentMaker.d || "";
+  };
+
+  function showMode(mode) {
+    document.getElementById("playSection").style.display = (mode === "play") ? "block" : "none";
+    document.getElementById("createSection").style.display = (mode === "create") ? "block" : "none";
+  }
+
+  function runMaker() {
+    const name = document.getElementById("userName").value.trim() || "名無しの迷い人";
+    // 日付＋名前で毎日結果が変わるハッシュ計算
+    const today = new Date().toISOString().slice(0, 10);
+    const seedStr = name + today + currentMaker.t;
+    let hash = 0;
+    for (let i = 0; i < seedStr.length; i++) {
+      hash = ((hash << 5) - hash) + seedStr.charCodeAt(i);
+      hash |= 0;
+    }
+    const index = Math.abs(hash) % currentMaker.items.length;
+    lastResultText = currentMaker.items[index];
+
+    drawResultCanvas(name, currentMaker.t, lastResultText);
+    document.getElementById("resultArea").style.display = "block";
+  }
+
+  function drawResultCanvas(name, title, result) {
+    const canvas = document.getElementById("resultCanvas");
+    const ctx = canvas.getContext("2d");
+
+    // 背景
+    ctx.fillStyle = "#f0f7ff";
+    ctx.fillRect(0, 0, 600, 360);
+
+    // 外枠
+    ctx.strokeStyle = "#5588cc";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(16, 16, 568, 328);
+
+    // 内枠（点線風）
+    ctx.strokeStyle = "#88b3e8";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 4]);
+    ctx.strokeRect(26, 26, 548, 308);
+    ctx.setLineDash([]);
+
+    // タイトル帯
+    ctx.fillStyle = "#dcebff";
+    ctx.fillRect(36, 36, 528, 44);
+    ctx.fillStyle = "#1f4788";
+    ctx.font = "bold 20px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(title, 300, 65);
+
+    // 名前
+    ctx.fillStyle = "#333355";
+    ctx.font = "bold 22px sans-serif";
+    ctx.fillText(`【 ${name} 】さんの診断結果`, 300, 125);
+
+    // 結果テキスト（折り返し処理）
+    ctx.fillStyle = "#d93877";
+    ctx.font = "bold 26px sans-serif";
+    wrapText(ctx, result, 300, 185, 500, 36);
+
+    // フッター
+    ctx.fillStyle = "#667799";
+    ctx.font = "14px sans-serif";
+    ctx.fillText("★ 平成レトロ〇〇メーカー ★", 300, 315);
+  }
+
+  function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+    const chars = text.split('');
+    let line = '';
+    let lines = [];
+    for (let n = 0; n < chars.length; n++) {
+      let testLine = line + chars[n];
+      let metrics = ctx.measureText(testLine);
+      if (metrics.width > maxWidth && n > 0) {
+        lines.push(line);
+        line = chars[n];
+      } else {
+        line = testLine;
+      }
+    }
+    lines.push(line);
+    const startY = y - ((lines.length - 1) * lineHeight) / 2;
+    for (let i = 0; i < lines.length; i++) {
+      ctx.fillText(lines[i], x, startY + i * lineHeight);
+    }
+  }
+
+  function downloadImg() {
+    const canvas = document.getElementById("resultCanvas");
+    const link = document.createElement('a');
+    link.download = 'heisei_maker_result.png';
+    link.href = canvas.toDataURL();
+    link.click();
+  }
+
+  function shareX() {
+    const name = document.getElementById("userName").value.trim() || "名無しの迷い人";
+    const text = `${currentMaker.t}\n${name}の結果：【${lastResultText}】\n\n`;
+    const url = window.location.href;
+    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank');
+  }
+
+  function generateUrl() {
+    const t = document.getElementById("newTitle").value.trim();
+    const d = document.getElementById("newDesc").value.trim();
+    const rawItems = document.getElementById("newItems").value.split('\n').map(s => s.trim()).filter(s => s !== "");
+
+    if (!t || rawItems.length === 0) {
+      alert("タイトルと結果パターンを1つ以上入力してください！");
+      return;
+    }
+
+    const payload = { t: t, d: d, items: rawItems };
+    const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    const baseUrl = window.location.origin + window.location.pathname;
+    const fullUrl = `${baseUrl}?d=${encoded}`;
+
+    document.getElementById("generatedUrl").value = fullUrl;
+    document.getElementById("shareUrlBox").style.display = "block";
+  }
+
+  function copyUrl() {
+    const copyText = document.getElementById("generatedUrl");
+    copyText.select();
+    document.execCommand("copy");
+    alert("URLをコピーしました！");
+  }
+
+  const clapMessages = [
+    "パチパチ！管理人が小躍りしています！",
+    "拍手ありがとうございます！更新の励みになります★",
+    "（*´∀｀*）＜ ありがとうございまーす！！",
+    "キリ番踏んだら掲示板にも書いていってね！"
+  ];
+  function clap() {
+    const msg = clapMessages[Math.floor(Math.random() * clapMessages.length)];
+    document.getElementById("clapMsg").innerText = msg;
+  }
+</script>
+</body>
+</html>
