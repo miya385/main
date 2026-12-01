@@ -1,399 +1,408 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>★平成レトロ〇〇メーカー★ - 個人サイト風ジェネレーター</title>
-<style>
-  body {
-    background-color: #f0f7ff;
-    background-image: radial-gradient(#cbe2ff 1px, transparent 1px);
-    background-size: 16px 16px;
-    color: #333355;
-    font-family: "MS PGothic", "Hiragino Kaku Gothic ProN", sans-serif;
-    font-size: 13px;
-    line-height: 1.6;
-    margin: 0;
-    padding: 12px;
-    text-align: center;
-  }
-  .container {
-    max-width: 480px;
-    margin: 0 auto;
-    background: #ffffff;
-    border: 2px dotted #7aa7e0;
-    padding: 14px;
-    box-shadow: 3px 3px 0px #cce0ff;
-  }
-  .marquee-box {
-    background: #e6f2ff;
-    border: 1px solid #99c2ff;
-    padding: 3px 6px;
-    margin-bottom: 10px;
-    font-size: 11px;
-    color: #2b5b9e;
-    overflow: hidden;
-    white-space: nowrap;
-  }
-  .marquee-text {
-    display: inline-block;
-    padding-left: 100%;
-    animation: marquee 14s linear infinite;
-  }
-  @keyframes marquee {
-    0%   { transform: translateX(0); }
-    100% { transform: translateX(-100%); }
-  }
-  h1 {
-    font-size: 16px;
-    color: #224488;
-    border-bottom: 2px double #7aa7e0;
-    padding-bottom: 6px;
-    margin: 8px 0;
-  }
-  .counter-box {
-    font-size: 11px;
-    margin: 8px 0;
-    color: #556688;
-  }
-  .counter-num {
-    background: #223355;
-    color: #66ffcc;
-    font-family: monospace;
-    padding: 2px 6px;
-    letter-spacing: 2px;
-    border: 1px inset #88aadd;
-  }
-  .box {
-    border: 1px dashed #88b3e8;
-    background: #fafdff;
-    padding: 12px;
-    margin: 12px 0;
-    text-align: left;
-  }
-  .box-title {
-    font-weight: bold;
-    color: #2b5b9e;
-    margin-bottom: 6px;
-    font-size: 13px;
-  }
-  input[type="text"], textarea {
-    width: 100%;
-    box-sizing: border-box;
-    border: 1px solid #88b3e8;
-    background: #ffffff;
-    padding: 6px;
-    font-size: 13px;
-    font-family: inherit;
-    color: #333;
-    margin-bottom: 8px;
-  }
-  button {
-    background: linear-gradient(#ffffff, #dcebff);
-    border: 1px solid #6699dd;
-    color: #1f4788;
-    padding: 7px 14px;
-    font-size: 12px;
-    font-weight: bold;
-    cursor: pointer;
-    border-radius: 3px;
-    margin: 4px 2px;
-  }
-  button:active {
-    background: #cce0ff;
-  }
-  .btn-main {
-    width: 100%;
-    padding: 10px;
-    font-size: 14px;
-    background: linear-gradient(#e6f3ff, #b8daff);
-  }
-  .result-area {
-    display: none;
-    margin-top: 12px;
-    text-align: center;
-  }
-  canvas {
-    max-width: 100%;
-    border: 1px solid #7aa7e0;
-    margin: 8px 0;
-  }
-  .footer {
-    margin-top: 16px;
-    padding-top: 8px;
-    border-top: 1px dotted #99c2ff;
-    font-size: 11px;
-    color: #667799;
-  }
-  .clap-msg {
-    color: #d94e8f;
-    font-weight: bold;
-    font-size: 11px;
-    margin-top: 4px;
-    min-height: 16px;
-  }
-  .tab-links {
-    margin: 10px 0;
-    font-size: 12px;
-  }
-  .tab-links a {
-    color: #2b5b9e;
-    text-decoration: underline;
-    cursor: pointer;
-    margin: 0 6px;
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>〇〇メーカー</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background-color: #f4f6f8;
+      color: #222;
+      line-height: 1.6;
+      padding: 16px;
+    }
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+    h1 {
+      font-size: 20px;
+      text-align: center;
+      margin-bottom: 8px;
+      color: #111;
+    }
+    .desc {
+      font-size: 13px;
+      color: #666;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 12px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 8px;
+      font-size: 13px;
+      font-weight: bold;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      color: #555;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #2563eb;
+      color: #fff;
+      border-color: #2563eb;
+    }
+    .section {
+      display: none;
+    }
+    .section.active {
+      display: block;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #333;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 15px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      background: #fff;
+    }
+    textarea {
+      height: 140px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .primary-btn {
+      width: 100%;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #fff;
+      background: #2563eb;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .primary-btn:active {
+      opacity: 0.85;
+    }
+    .result-area {
+      display: none;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #e5e7eb;
+      text-align: center;
+    }
+    .result-note {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+    #resultImg {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      margin-bottom: 14px;
+    }
+    .action-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .sub-btn {
+      flex: 1;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #333;
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .x-btn {
+      background: #111;
+      color: #fff;
+      border-color: #111;
+    }
+    .share-url-box {
+      display: none;
+      margin-top: 16px;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+    .footer {
+      max-width: 480px;
+      margin: 20px auto 0;
+      text-align: center;
+      font-size: 12px;
+      color: #888;
+    }
+    .clap-btn {
+      display: inline-block;
+      padding: 8px 18px;
+      font-size: 13px;
+      color: #444;
+      background: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 20px;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+  </style>
 </head>
 <body>
 
-<div class="container">
-  <div class="marquee-box">
-    <span class="marquee-text">★Welcome to my homepage!! キリ番踏んだ方は掲示板まで報告お願いします★ 荒らし・無断転載禁止★</span>
-  </div>
+  <div class="container">
+    <h1 id="makerTitle">今日の定時退社していい理由メーカー</h1>
+    <p class="desc" id="makerDesc">名前を入れると、今日の定時退社していい理由がわかります。</p>
 
-  <div class="counter-box">
-    あなたは <span class="counter-num" id="counter">000128</span> 人目の迷い人です
-  </div>
+    <div class="tabs">
+      <button class="tab-btn active" id="tabPlay" onclick="switchTab('play')">遊ぶ</button>
+      <button class="tab-btn" id="tabCreate" onclick="switchTab('create')">自分で作る</button>
+    </div>
 
-  <h1 id="makerTitle">★ 今日の定時退社していい理由メーカー ★</h1>
-  <p id="makerDesc" style="font-size:12px; color:#556688;">名前を入れてボタンを押すと、今日の運命がわかります。</p>
+    <!-- 遊ぶ画面 -->
+    <div id="playSection" class="section active">
+      <label for="userName">あなたの名前</label>
+      <input type="text" id="userName" placeholder="例：社畜ちゃん" maxlength="20">
+      <button class="primary-btn" onclick="diagnose()">診断する</button>
 
-  <div class="tab-links">
-    [ <a onclick="showMode('play')">遊ぶ（Entrance）</a> ]
-    [ <a onclick="showMode('create')">自分でメーカーを作る（Create）</a> ]
-  </div>
+      <div class="result-area" id="resultArea">
+        <p class="result-note">※画像は長押しでも保存できます</p>
+        <img id="resultImg" alt="診断結果画像">
+        <div class="action-btns">
+          <button class="sub-btn" onclick="downloadImg()">画像を保存</button>
+          <button class="sub-btn x-btn" onclick="shareX()">Xに投稿</button>
+        </div>
+      </div>
+    </div>
 
-  <!-- 遊ぶモード -->
-  <div id="playSection" class="box">
-    <div class="box-title">▼ あなたの名前（HN可）を入力してください</div>
-    <input type="text" id="userName" placeholder="例：社畜ちゃん">
-    <button class="btn-main" onclick="runMaker()">★ 診断する（Enter） ★</button>
+    <!-- 作る画面 -->
+    <div id="createSection" class="section">
+      <label for="customTitle">メーカーのタイトル</label>
+      <input type="text" id="customTitle" placeholder="例：今日の晩ごはん言い訳メーカー" maxlength="30">
 
-    <div id="resultArea" class="result-area">
-      <div style="font-size:11px; color:#2b5b9e; margin-top:8px;">▼ 結果画像が生成されました（長押しで保存できます）</div>
-      <canvas id="resultCanvas" width="600" height="360"></canvas>
-      <div>
-        <button onclick="downloadImg()">画像を保存する</button>
-        <button onclick="shareX()">X（旧Twitter）に投稿</button>
+      <label for="customItems">診断結果の候補（1行に1つずつ入力）</label>
+      <textarea id="customItems" placeholder="冷蔵庫に何もないため&#10;今日めちゃくちゃ頑張ったため&#10;歩数が目標を超えたため"></textarea>
+
+      <button class="primary-btn" onclick="generateMakerUrl()">メーカーURLを発行する</button>
+
+      <div class="share-url-box" id="shareUrlBox">
+        <label for="generatedUrl">発行されたURL（シェアして遊んでもらえます）</label>
+        <input type="text" id="generatedUrl" readonly onclick="this.select()">
+        <div class="action-btns">
+          <button class="sub-btn" onclick="copyUrl()">URLをコピー</button>
+          <button class="sub-btn x-btn" onclick="shareCreatedMaker()">Xで共有</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- 作るモード -->
-  <div id="createSection" class="box" style="display:none;">
-    <div class="box-title">▼ オリジナル〇〇メーカー作成室</div>
-    <div style="font-size:11px; margin-bottom:6px;">※サーバー保存なし！入力内容がそのままURLになります。</div>
-    
-    <label>メーカーのタイトル：</label>
-    <input type="text" id="newTitle" placeholder="例：推しの脳内メーカー / 社畜の限界度診断">
-    
-    <label>説明文：</label>
-    <input type="text" id="newDesc" placeholder="例：名前を入れると今日の状態がわかります">
-    
-    <label>結果パターン（1行に1つずつ入力）：</label>
-    <textarea id="newItems" rows="6" placeholder="地球の自転が速すぎるため定時退社&#10;今日はもう十分頑張ったので即帰宅&#10;白湯を飲んで布団に入るべき状態"></textarea>
-    
-    <button class="btn-main" onclick="generateUrl()">★ メーカーのURLを発行する ★</button>
-    
-    <div id="shareUrlBox" style="display:none; margin-top:10px; background:#eef6ff; padding:8px; border:1px solid #99c2ff;">
-      <div style="font-size:11px; font-weight:bold;">▼ 完成URL（コピーしてXでみんなに遊んでもらおう！）</div>
-      <input type="text" id="generatedUrl" readonly onclick="this.select()">
-      <button onclick="copyUrl()">URLをコピー</button>
-    </div>
-  </div>
-
-  <!-- Web拍手＆フッター -->
   <div class="footer">
-    <button onclick="clap()">👏 Web拍手を送る</button>
-    <div class="clap-msg" id="clapMsg"></div>
-    <div style="margin-top:8px;">
-      管理人：miya / Link Free<br>
-      ※このサイトはスマホ・PC対応の平成レトロ風ジェネレーターです。
-    </div>
+    <button class="clap-btn" onclick="sendClap()">👏 Web拍手を送る (<span id="clapCount">0</span>)</button>
+    <p>Created by miya</p>
   </div>
-</div>
 
-<script>
-  // デフォルトのデータ
-  let currentMaker = {
-    t: "★ 今日の定時退社していい理由メーカー ★",
-    d: "名前を入れてボタンを押すと、今日の定時退社理由がわかります。",
-    items: [
-      "地球の自転がいつもより0.02秒速いため",
-      "すでに午前中で今週分の労働エネルギーを使い果たしたため",
-      "帰り道に美味しいものを食べる重大な任務があるため",
-      "PCの画面を見すぎて目がショボショボになる法令違反スレスレのため",
-      "定時で帰らないと白湯を飲む時間が15分削られるため",
-      "今日の運勢が『即帰宅・大吉』と出ているため",
-      "椅子に座りすぎてお尻の筋肉が救援信号を出しているため"
-    ]
-  };
+  <canvas id="canvas" width="800" height="450" style="display:none;"></canvas>
 
-  let lastResultText = "";
+  <script>
+    const defaultData = {
+      title: "今日の定時退社していい理由メーカー",
+      items: [
+        "地球の自転がいつもより0.02秒速いため",
+        "朝ちゃんと起きて出社した時点でもう100点満点なため",
+        "気圧の変化に身体が全力で適応しようとしているため",
+        "定時後に待っている楽しみが最重要タスクなため",
+        "パソコンの画面もそろそろ休ませてあげるべきなため",
+        "今日の分の集中力はすでに使い切ったため",
+        "帰り道の夜風があなたを呼んでいるため",
+        "残業するより早く寝たほうが明日の生産性が上がるため",
+        "美味しいものを食べる義務が発生しているため",
+        "そもそも定時で帰るのが本来のルールなため"
+      ]
+    };
 
-  // URLパラメータからカスタムメーカー読み込み
-  window.onload = function() {
-    // キリ番風カウンター（アクセスごとに増える）
-    let count = localStorage.getItem("heisei_counter") || 128;
-    count = parseInt(count) + 1;
-    localStorage.setItem("heisei_counter", count);
-    document.getElementById("counter").innerText = String(count).padStart(6, '0');
+    let currentMaker = { ...defaultData };
+    let lastResultText = "";
 
-    const params = new URLSearchParams(window.location.search);
-    const dataParam = params.get("d");
-    if (dataParam) {
-      try {
-        const jsonStr = decodeURIComponent(escape(atob(dataParam)));
-        const parsed = JSON.parse(jsonStr);
-        if (parsed.t && parsed.items && parsed.items.length > 0) {
-          currentMaker = parsed;
+    function init() {
+      const params = new URLSearchParams(window.location.search);
+      const t = params.get("t");
+      const i = params.get("i");
+      if (t && i) {
+        try {
+          const decodedItems = i.split("\n").map(s => s.trim()).filter(Boolean);
+          if (decodedItems.length > 0) {
+            currentMaker.title = t;
+            currentMaker.items = decodedItems;
+            document.getElementById("makerDesc").textContent = "名前を入れて診断ボタンを押してください。";
+          }
+        } catch (e) {}
+      }
+      document.title = currentMaker.title;
+      document.getElementById("makerTitle").textContent = currentMaker.title;
+    }
+
+    function switchTab(mode) {
+      document.getElementById("tabPlay").classList.toggle("active", mode === "play");
+      document.getElementById("tabCreate").classList.toggle("active", mode === "create");
+      document.getElementById("playSection").classList.toggle("active", mode === "play");
+      document.getElementById("createSection").classList.toggle("active", mode === "create");
+    }
+
+    function getHash(str) {
+      let hash = 0;
+      for (let i = 0; i < str.length; i++) {
+        hash = ((hash << 5) - hash) + str.charCodeAt(i);
+        hash |= 0;
+      }
+      return Math.abs(hash);
+    }
+
+    function diagnose() {
+      const nameInput = document.getElementById("userName").value.trim() || "名無し";
+      const today = new Date().toISOString().slice(0, 10);
+      const seed = getHash(nameInput + "_" + today + "_" + currentMaker.title);
+      const result = currentMaker.items[seed % currentMaker.items.length];
+      lastResultText = result;
+
+      drawCanvas(nameInput, result);
+      document.getElementById("resultArea").style.display = "block";
+    }
+
+    function drawCanvas(name, result) {
+      const canvas = document.getElementById("canvas");
+      const ctx = canvas.getContext("2d");
+
+      // 背景
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // 外枠
+      ctx.strokeStyle = "#2563eb";
+      ctx.lineWidth = 8;
+      ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+
+      // ヘッダー帯
+      ctx.fillStyle = "#eff6ff";
+      ctx.fillRect(24, 24, canvas.width - 48, 70);
+
+      // タイトル
+      ctx.fillStyle = "#1e3a8a";
+      ctx.font = "bold 24px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(currentMaker.title, canvas.width / 2, 68);
+
+      // 名前
+      ctx.fillStyle = "#333333";
+      ctx.font = "bold 28px sans-serif";
+      ctx.fillText(`【 ${name} 】さんの診断結果`, canvas.width / 2, 165);
+
+      // 結果テキスト（折り返し対応）
+      ctx.fillStyle = "#dc2626";
+      ctx.font = "bold 34px sans-serif";
+      wrapText(ctx, result, canvas.width / 2, 245, 680, 48);
+
+      // フッターURL
+      ctx.fillStyle = "#9ca3af";
+      ctx.font = "18px sans-serif";
+      ctx.fillText("miya385.github.io/main", canvas.width / 2, 400);
+
+      document.getElementById("resultImg").src = canvas.toDataURL("image/png");
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      const chars = text.split("");
+      let line = "";
+      let lines = [];
+      for (let i = 0; i < chars.length; i++) {
+        const testLine = line + chars[i];
+        if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+          lines.push(line);
+          line = chars[i];
+        } else {
+          line = testLine;
         }
-      } catch (e) {
-        console.error("データ読み込みエラー", e);
       }
+      lines.push(line);
+
+      const startY = y - ((lines.length - 1) * lineHeight) / 2;
+      lines.forEach((l, idx) => {
+        ctx.fillText(l, x, startY + idx * lineHeight);
+      });
     }
-    document.getElementById("makerTitle").innerText = currentMaker.t;
-    document.getElementById("makerDesc").innerText = currentMaker.d || "";
-  };
 
-  function showMode(mode) {
-    document.getElementById("playSection").style.display = (mode === "play") ? "block" : "none";
-    document.getElementById("createSection").style.display = (mode === "create") ? "block" : "none";
-  }
-
-  function runMaker() {
-    const name = document.getElementById("userName").value.trim() || "名無しの迷い人";
-    // 日付＋名前で毎日結果が変わるハッシュ計算
-    const today = new Date().toISOString().slice(0, 10);
-    const seedStr = name + today + currentMaker.t;
-    let hash = 0;
-    for (let i = 0; i < seedStr.length; i++) {
-      hash = ((hash << 5) - hash) + seedStr.charCodeAt(i);
-      hash |= 0;
+    function downloadImg() {
+      const link = document.createElement("a");
+      link.download = "result.png";
+      link.href = document.getElementById("resultImg").src;
+      link.click();
     }
-    const index = Math.abs(hash) % currentMaker.items.length;
-    lastResultText = currentMaker.items[index];
 
-    drawResultCanvas(name, currentMaker.t, lastResultText);
-    document.getElementById("resultArea").style.display = "block";
-  }
+    function shareX() {
+      const name = document.getElementById("userName").value.trim() || "名無し";
+      const text = `【${name}】の診断結果：\n「${lastResultText}」\n\n#${currentMaker.title.replace(/\s+/g, "")}\n`;
+      const url = encodeURIComponent(window.location.href);
+      window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${url}`, "_blank");
+    }
 
-  function drawResultCanvas(name, title, result) {
-    const canvas = document.getElementById("resultCanvas");
-    const ctx = canvas.getContext("2d");
-
-    // 背景
-    ctx.fillStyle = "#f0f7ff";
-    ctx.fillRect(0, 0, 600, 360);
-
-    // 外枠
-    ctx.strokeStyle = "#5588cc";
-    ctx.lineWidth = 4;
-    ctx.strokeRect(16, 16, 568, 328);
-
-    // 内枠（点線風）
-    ctx.strokeStyle = "#88b3e8";
-    ctx.lineWidth = 2;
-    ctx.setLineDash([6, 4]);
-    ctx.strokeRect(26, 26, 548, 308);
-    ctx.setLineDash([]);
-
-    // タイトル帯
-    ctx.fillStyle = "#dcebff";
-    ctx.fillRect(36, 36, 528, 44);
-    ctx.fillStyle = "#1f4788";
-    ctx.font = "bold 20px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText(title, 300, 65);
-
-    // 名前
-    ctx.fillStyle = "#333355";
-    ctx.font = "bold 22px sans-serif";
-    ctx.fillText(`【 ${name} 】さんの診断結果`, 300, 125);
-
-    // 結果テキスト（折り返し処理）
-    ctx.fillStyle = "#d93877";
-    ctx.font = "bold 26px sans-serif";
-    wrapText(ctx, result, 300, 185, 500, 36);
-
-    // フッター
-    ctx.fillStyle = "#667799";
-    ctx.font = "14px sans-serif";
-    ctx.fillText("★ 平成レトロ〇〇メーカー ★", 300, 315);
-  }
-
-  function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
-    const chars = text.split('');
-    let line = '';
-    let lines = [];
-    for (let n = 0; n < chars.length; n++) {
-      let testLine = line + chars[n];
-      let metrics = ctx.measureText(testLine);
-      if (metrics.width > maxWidth && n > 0) {
-        lines.push(line);
-        line = chars[n];
-      } else {
-        line = testLine;
+    function generateMakerUrl() {
+      const title = document.getElementById("customTitle").value.trim();
+      const items = document.getElementById("customItems").value.trim();
+      if (!title || !items) {
+        alert("タイトルと診断結果の候補を入力してください！");
+        return;
       }
-    }
-    lines.push(line);
-    const startY = y - ((lines.length - 1) * lineHeight) / 2;
-    for (let i = 0; i < lines.length; i++) {
-      ctx.fillText(lines[i], x, startY + i * lineHeight);
-    }
-  }
+      const baseUrl = window.location.origin + window.location.pathname;
+      const params = new URLSearchParams();
+      params.set("t", title);
+      params.set("i", items);
+      const fullUrl = `${baseUrl}?${params.toString()}`;
 
-  function downloadImg() {
-    const canvas = document.getElementById("resultCanvas");
-    const link = document.createElement('a');
-    link.download = 'heisei_maker_result.png';
-    link.href = canvas.toDataURL();
-    link.click();
-  }
-
-  function shareX() {
-    const name = document.getElementById("userName").value.trim() || "名無しの迷い人";
-    const text = `${currentMaker.t}\n${name}の結果：【${lastResultText}】\n\n`;
-    const url = window.location.href;
-    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank');
-  }
-
-  function generateUrl() {
-    const t = document.getElementById("newTitle").value.trim();
-    const d = document.getElementById("newDesc").value.trim();
-    const rawItems = document.getElementById("newItems").value.split('\n').map(s => s.trim()).filter(s => s !== "");
-
-    if (!t || rawItems.length === 0) {
-      alert("タイトルと結果パターンを1つ以上入力してください！");
-      return;
+      document.getElementById("generatedUrl").value = fullUrl;
+      document.getElementById("shareUrlBox").style.display = "block";
     }
 
-    const payload = { t: t, d: d, items: rawItems };
-    const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
-    const baseUrl = window.location.origin + window.location.pathname;
-    const fullUrl = `${baseUrl}?d=${encoded}`;
+    function copyUrl() {
+      const input = document.getElementById("generatedUrl");
+      input.select();
+      navigator.clipboard.writeText(input.value);
+      alert("URLをコピーしました！");
+    }
 
-    document.getElementById("generatedUrl").value = fullUrl;
-    document.getElementById("shareUrlBox").style.display = "block";
-  }
+    function shareCreatedMaker() {
+      const title = document.getElementById("customTitle").value.trim();
+      const generatedUrl = document.getElementById("generatedUrl").value;
+      const text = `オリジナル診断「${title}」を作りました！遊んでみてね👇\n`;
+      window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(generatedUrl)}`, "_blank");
+    }
 
-  function copyUrl() {
-    const copyText = document.getElementById("generatedUrl");
-    copyText.select();
-    document.execCommand("copy");
-    alert("URLをコピーしました！");
-  }
+    let claps = 0;
+    function sendClap() {
+      claps++;
+      document.getElementById("clapCount").textContent = claps;
+      alert("拍手ありがとうございます！");
+    }
 
-  const clapMessages = [
-    "パチパチ！管理人が小躍りしています！",
-    "拍手ありがとうございます！更新の励みになります★",
-    "（*´∀｀*）＜ ありがとうございまーす！！",
-    "キリ番踏んだら掲示板にも書いていってね！"
-  ];
-  function clap() {
-    const msg = clapMessages[Math.floor(Math.random() * clapMessages.length)];
-    document.getElementById("clapMsg").innerText = msg;
-  }
-</script>
+    init();
+  </script>
 </body>
 </html>
